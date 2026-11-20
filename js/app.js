@@ -434,7 +434,10 @@ function render() {
   const { view, where } = parseRoute();
   const v = view || viewNotFound();
   main.innerHTML = `<div class="page">${v.html}</div>`;
-  document.title = v.title === db.site.title ? v.title : `${v.title} – ${db.site.title}`;
+  // The home page tab reads "Site name · Your name" when a name is set in Site settings,
+  // which also helps the site turn up when someone searches for that name.
+  const home = db.site.author ? `${db.site.title} · ${db.site.author}` : db.site.title;
+  document.title = v.title === db.site.title ? home : `${v.title} – ${db.site.title}`;
   renderTabs(where.exact === "home" ? "home" : v.section);
   renderSides(where);
   // On phones the tabs scroll sideways; keep the current one in view.
@@ -502,7 +505,7 @@ paintThemeButton();
   } catch (err) {
     console.error(err);
     // Keep the page looking like the site: use the name from the browser tab title.
-    document.querySelector(".site-title").textContent = document.title;
+    document.querySelector(".site-title").textContent = document.title.split(" · ")[0];
     document.getElementById("site-foot").textContent = `© ${new Date().getFullYear()} ${document.title}`;
     leftEl.hidden = rightEl.hidden = true;
     document.body.classList.add("is-solo");
