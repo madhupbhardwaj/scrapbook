@@ -3,5 +3,3 @@
 # can only obey that tag if it's allowed to open the page.
 User-agent: *
 Allow: /
-
-Sitemap: https://akanshatevatia.vercel.app/sitemap.xml
